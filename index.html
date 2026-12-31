@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PromptDrama — Pembuat Prompt & Caption Reels</title>
 <meta name="description" content="Alat gratis membuat prompt video drama, arti bahasa Indonesia, caption Facebook, dan judul thumbnail.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#160b10">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   *{box-sizing:border-box}
   :root{--bg:#160b10;--card:#24121a;--card2:#2e1721;--text:#fff7f2;--muted:#d8b8c2;--gold:#f5c451;--pink:#ff5c8a;--line:#4a2736;--ok:#58d68d}
@@ -27,6 +31,8 @@
   input:focus,select:focus,textarea:focus{border-color:var(--gold)}
   .full{grid-column:1/-1}
   .make{width:100%;margin-top:16px;padding:16px;background:linear-gradient(90deg,var(--pink),#ff8a3d);color:white;font-size:18px;font-weight:900;box-shadow:0 10px 24px rgba(255,92,138,.28)}
+  .install{display:none;margin:14px auto 0;padding:12px 18px;background:var(--gold);color:#2a1600;font-weight:900}
+  .install.show{display:block}
   .result{display:none}
   .result.show{display:block}
   .out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
@@ -45,6 +51,7 @@
     <div class="logo">🎬</div>
     <h1>Prompt<span>Drama</span></h1>
     <p class="sub">Buat prompt video drama, artinya, caption Facebook, dan judul thumbnail dalam sekali klik. Gratis, langsung dari HP.</p>
+    <button class="install" id="installBtn" type="button">📲 Pasang Aplikasi PromptDrama</button>
   </header>
 
   <section class="card">
@@ -60,7 +67,7 @@
   <section class="card">
     <h2>👩 Karakter wanita</h2>
     <div class="grid">
-      <div><label for="umur">Umur</label><input id="umur" type="number" min="18" max="60" value="27"></div>
+      <div><label for="umur">Umur</label><input id="umur" type="number" min="18" max="60" value="27" placeholder="27" inputmode="numeric"></div>
       <div><label for="badan">Bentuk badan</label>
         <select id="badan">
           <option value="super">Super berisi</option>
@@ -135,12 +142,28 @@
           <option value="sedih">Piano sedih</option>
           <option value="tanpa">Tanpa musik</option>
         </select></div>
-      <div class="full"><label for="kamera">Gerakan kamera</label>
+      <div><label for="sudut">Sudut pandang kamera</label>
+        <select id="sudut">
+          <option value="depan">Dari depan, seluruh badan</option>
+          <option value="belakang">Dari belakang, seluruh badan</option>
+          <option value="kiri">Dari samping kiri, badan profil</option>
+          <option value="kanan">Dari samping kanan, badan profil</option>
+          <option value="wajah">Close-up wajah</option>
+          <option value="pinggang">Pinggang ke atas</option>
+          <option value="atas">Dari atas</option>
+          <option value="bawah">Dari bawah / sudut rendah</option>
+          <option value="bahu">Dari balik bahu pria</option>
+          <option value="pov">POV mata suami</option>
+        </select></div>
+      <div><label for="kamera">Gerakan kamera</label>
         <select id="kamera">
-          <option value="full">Seluruh badan, kamera perlahan mendekat</option>
-          <option value="belakang">Dari belakang, mengikuti gerakan</option>
-          <option value="wajah">Close-up wajah, emosi terlihat jelas</option>
-          <option value="samping">Dari samping, badan terlihat profil</option>
+          <option value="mendekat">Perlahan mendekat</option>
+          <option value="diam">Diam, tidak bergerak</option>
+          <option value="mengikuti">Mengikuti gerakan karakter</option>
+          <option value="menjauh">Perlahan menjauh</option>
+          <option value="geser">Geser kiri ke kanan</option>
+          <option value="memutar">Memutar mengelilingi karakter</option>
+          <option value="goyang">Goyang halus seperti direkam HP</option>
         </select></div>
       <div class="full"><label for="dialogWanita">Dialog wanita (boleh kosong)</label>
         <input id="dialogWanita" type="text" placeholder="Contoh: Mas, kamu dari mana saja?"></div>
@@ -228,11 +251,26 @@ const musik = {
   sedih:{en:'sad piano music in the background',id:'musik piano sedih di latar'},
   tanpa:{en:'no background music, only natural room sounds',id:'tanpa musik latar, hanya suara ruangan alami'}
 };
+const sudut = {
+  depan:{en:'Front view, full-body shot facing the camera',id:'Sudut pandang dari depan, seluruh badan menghadap kamera'},
+  belakang:{en:'Back view, full-body shot seen from behind',id:'Sudut pandang dari belakang, seluruh badan terlihat dari belakang'},
+  kiri:{en:'Left side-profile view, camera positioned on her left side, her body facing left',id:'Sudut pandang dari samping kiri, kamera berada di sisi kiri dan badan menghadap ke kiri'},
+  kanan:{en:'Right side-profile view, camera positioned on her right side, her body facing right',id:'Sudut pandang dari samping kanan, kamera berada di sisi kanan dan badan menghadap ke kanan'},
+  wajah:{en:'Close-up shot of her face, emotion clearly visible',id:'Pengambilan close-up wajah, emosi terlihat jelas'},
+  pinggang:{en:'Medium shot from the waist up',id:'Pengambilan dari pinggang ke atas'},
+  atas:{en:'High-angle shot looking down at her',id:'Sudut pandang dari atas, kamera melihat ke bawah ke arahnya'},
+  bawah:{en:'Low-angle shot looking up at her',id:'Sudut pandang dari bawah, kamera melihat ke atas ke arahnya'},
+  bahu:{en:'Over-the-shoulder shot from behind the man, looking toward the woman',id:'Sudut pandang dari balik bahu pria, melihat ke arah wanita'},
+  pov:{en:'First-person POV shot through the husband’s eyes, looking at the woman',id:'Sudut pandang POV dari mata suami, melihat ke arah wanita'}
+};
 const kamera = {
-  full:{en:'Full-body shot, camera slowly moves closer',id:'Pengambilan gambar seluruh badan, kamera perlahan mendekat'},
-  belakang:{en:'Camera follows her from behind, keeping her full body in frame',id:'Kamera mengikuti dari belakang, seluruh badan tetap terlihat'},
-  wajah:{en:'Close-up shot of her face, emotion clearly visible, camera slowly moves closer',id:'Pengambilan close-up wajah, emosi terlihat jelas, kamera perlahan mendekat'},
-  samping:{en:'Side-profile shot, camera stays at her left side and follows her movement',id:'Pengambilan dari samping kiri, badan terlihat profil dan kamera mengikuti gerakannya'}
+  mendekat:{en:'camera slowly moves closer',id:'kamera perlahan mendekat'},
+  diam:{en:'camera stays completely still',id:'kamera diam, tidak bergerak'},
+  mengikuti:{en:'camera smoothly follows her movement',id:'kamera mengikuti gerakannya dengan halus'},
+  menjauh:{en:'camera slowly moves away',id:'kamera perlahan menjauh'},
+  geser:{en:'camera slowly pans from left to right',id:'kamera perlahan bergeser dari kiri ke kanan'},
+  memutar:{en:'camera slowly orbits around her',id:'kamera perlahan memutar mengelilinginya'},
+  goyang:{en:'slight natural handheld camera movement like a phone recording',id:'kamera bergoyang halus alami seperti rekaman HP'}
 };
 
 function setVal(id,value){$(id).value=value}
@@ -240,27 +278,27 @@ function preset(name){
   if(name==='dangdut'){
     setVal('umur',27);setVal('badan','super');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','superpendek');setVal('warna','merah');setVal('tempat','teras');
-    setVal('kegiatan','dangdut');setVal('suasana','lucu');setVal('musik','dangdut');setVal('kamera','full');
+    setVal('kegiatan','dangdut');setVal('suasana','lucu');setVal('musik','dangdut');setVal('sudut','depan');setVal('kamera','mendekat');
     $('dialogWanita').value='';$('dialogPria').value='';
   }
   if(name==='khianat'){
     setVal('umur',27);setVal('badan','berisi');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','gaun');setVal('warna','merah');setVal('tempat','kafe');
-    setVal('kegiatan','berhadapan');setVal('suasana','khianat');setVal('musik','sedih');setVal('kamera','wajah');
+    setVal('kegiatan','berhadapan');setVal('suasana','khianat');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');
     $('dialogWanita').value='Jadi ini wanita yang selama ini kamu sembunyikan?';
     $('dialogPria').value='Sayang, dengarkan aku dulu.';
   }
   if(name==='dapur'){
     setVal('umur',27);setVal('badan','super');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','superpendek');setVal('warna','pink');setVal('tempat','dapur');
-    setVal('kegiatan','piring');setVal('suasana','romantis');setVal('musik','romantis');setVal('kamera','belakang');
+    setVal('kegiatan','piring');setVal('suasana','romantis');setVal('musik','romantis');setVal('sudut','belakang');setVal('kamera','mengikuti');
     $('dialogWanita').value='Eh mas, kaget aku.';
     $('dialogPria').value='Kangen sayang.';
   }
   if(name==='sedih'){
     setVal('umur',27);setVal('badan','berisi');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','gaun');setVal('warna','merah');setVal('tempat','ruangtamu');
-    setVal('kegiatan','foto');setVal('suasana','sedih');setVal('musik','sedih');setVal('kamera','wajah');
+    setVal('kegiatan','foto');setVal('suasana','sedih');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');
     $('dialogWanita').value='Dulu kamu janji tidak akan menyakitiku.';
     $('dialogPria').value='';
   }
@@ -271,7 +309,7 @@ function buat(){
   const umur = Math.min(60, Math.max(18, parseInt($('umur').value || '27', 10)));
   const b=badan[$('badan').value], k=kulit[$('kulit').value], r=rambut[$('rambut').value];
   const p=pakaian[$('pakaian').value], w=warna[$('warna').value], t=tempat[$('tempat').value];
-  const act=kegiatan[$('kegiatan').value], mood=suasana[$('suasana').value], mus=musik[$('musik').value], cam=kamera[$('kamera').value];
+  const act=kegiatan[$('kegiatan').value], mood=suasana[$('suasana').value], mus=musik[$('musik').value], angle=sudut[$('sudut').value], cam=kamera[$('kamera').value];
   const dw=$('dialogWanita').value.trim(), dp=$('dialogPria').value.trim();
 
   let dialogEn='', dialogId='';
@@ -290,10 +328,10 @@ function buat(){
   }
 
   $('promptOut').value =
-`Realistic live-action vertical 9:16 video, 10 seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, and ${r.en}. She is wearing ${p.en} in ${w.en}. She is ${t.en}, ${act.en}. ${cam.en}, natural light, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} No subtitles, no text, no watermark.`;
+`Realistic live-action vertical 9:16 video, 10 seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, and ${r.en}. She is wearing ${p.en} in ${w.en}. She is ${t.en}, ${act.en}. ${angle.en}, ${cam.en}, natural light, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} No subtitles, no text, no watermark.`;
 
   $('artiOut').value =
-`Video live-action realistis vertikal 9:16, durasi 10 detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, dan ${r.id}. Ia memakai ${p.id} warna ${w.id}. Ia berada ${t.id}, ${act.id}. ${cam.id}, cahaya alami, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} Tanpa subtitle, tanpa teks, tanpa watermark.`;
+`Video live-action realistis vertikal 9:16, durasi 10 detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, dan ${r.id}. Ia memakai ${p.id} warna ${w.id}. Ia berada ${t.id}, ${act.id}. ${angle.id}, ${cam.id}, cahaya alami, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} Tanpa subtitle, tanpa teks, tanpa watermark.`;
 
   const question = $('suasana').value==='lucu'
     ? 'Menurut kalian goyangannya sudah pas belum?'
@@ -315,6 +353,23 @@ async function salin(id,btn){
   }
   btn.textContent='Tersalin ✓';
   setTimeout(()=>btn.textContent=old,1400);
+}
+
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  $('installBtn').classList.add('show');
+});
+$('installBtn').addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $('installBtn').classList.remove('show');
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 }
 </script>
 </body>
