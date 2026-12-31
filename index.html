@@ -33,6 +33,8 @@
   .make{width:100%;margin-top:16px;padding:16px;background:linear-gradient(90deg,var(--pink),#ff8a3d);color:white;font-size:18px;font-weight:900;box-shadow:0 10px 24px rgba(255,92,138,.28)}
   .install{display:none;margin:14px auto 0;padding:12px 18px;background:var(--gold);color:#2a1600;font-weight:900}
   .install.show{display:block}
+  details{margin-top:14px} summary{cursor:pointer;font-weight:900;color:var(--gold);padding:6px 0}
+  .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:800;color:var(--text)} .check input{width:auto;transform:scale(1.35)}
   .result{display:none}
   .result.show{display:block}
   .out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
@@ -61,6 +63,33 @@
       <button class="preset" type="button" onclick="preset('khianat')">💔 Pengkhianatan<br>di kafe</button>
       <button class="preset" type="button" onclick="preset('dapur')">🍽️ Istri di dapur<br>suami pulang</button>
       <button class="preset" type="button" onclick="preset('sedih')">😢 Istri menangis<br>pegang foto nikah</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎞️ Format video</h2>
+    <div class="grid">
+      <div><label for="gaya">Gaya video</label><select id="gaya">
+        <option value="realistis">Live-action realistis</option>
+        <option value="kartun3d">Kartun 3D realistis</option>
+        <option value="anime">Anime</option>
+        <option value="stick">Kartun stick abu-abu</option>
+      </select></div>
+      <div><label for="rasio">Ukuran layar</label><select id="rasio">
+        <option value="916">Vertikal 9:16 Reels</option>
+        <option value="169">Horizontal 16:9 YouTube</option>
+        <option value="11">Persegi 1:1</option>
+      </select></div>
+      <div><label for="durasi">Durasi</label><select id="durasi">
+        <option value="5">5 detik</option>
+        <option value="10" selected>10 detik</option>
+        <option value="15">15 detik</option>
+      </select></div>
+      <div><label for="subtitle">Subtitle</label><select id="subtitle">
+        <option value="tanpa">Tanpa subtitle</option>
+        <option value="kata">Satu kata mengikuti suara</option>
+        <option value="pendek">Pendek 2–4 kata</option>
+      </select></div>
     </div>
   </section>
 
@@ -101,6 +130,28 @@
           <option value="biru">Biru bunga</option>
           <option value="ungu">Ungu bunga</option>
         </select></div>
+      <div class="full"><label for="ekspresi">Ekspresi wanita</label><select id="ekspresi">
+        <option value="ceria">Ceria dan tersenyum</option>
+        <option value="malu">Malu-malu</option>
+        <option value="sedih">Sedih menahan tangis</option>
+        <option value="menangis">Menangis</option>
+        <option value="marah">Marah</option>
+        <option value="kaget">Kaget</option>
+        <option value="romantis">Romantis dan manja</option>
+      </select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>👨 Karakter pria</h2>
+    <label class="check"><input id="adaPria" type="checkbox"> Ada pria dalam adegan</label>
+    <div class="grid">
+      <div><label for="umurPria">Umur pria</label><input id="umurPria" type="number" min="18" max="70" value="30" placeholder="30" inputmode="numeric"></div>
+      <div><label for="badanPria">Bentuk badan pria</label><select id="badanPria"><option value="biasa">Biasa</option><option value="kurus">Kurus</option><option value="berisi">Berisi</option><option value="berotot">Berotot</option></select></div>
+      <div><label for="rambutPria">Rambut pria</label><select id="rambutPria"><option value="pendek">Hitam pendek</option><option value="cepak">Cepak rapi</option><option value="panjang">Hitam panjang</option><option value="botak">Botak</option></select></div>
+      <div><label for="wajahPria">Kumis / jenggot</label><select id="wajahPria"><option value="kumis">Kumis tipis</option><option value="bersih">Bersih tanpa kumis</option><option value="jenggot">Jenggot tipis</option><option value="kumisjenggot">Kumis dan jenggot</option></select></div>
+      <div><label for="pakaianPria">Pakaian pria</label><select id="pakaianPria"><option value="kaos">Kaos</option><option value="kemeja">Kemeja</option><option value="batik">Kemeja batik</option><option value="jaket">Jaket</option></select></div>
+      <div><label for="warnaPria">Warna pakaian pria</label><select id="warnaPria"><option value="kuning">Kuning</option><option value="hitam">Hitam</option><option value="biru">Biru</option><option value="putih">Putih</option><option value="merah">Merah</option></select></div>
     </div>
   </section>
 
@@ -112,6 +163,9 @@
           <option value="teras">Teras rumah pagi hari</option>
           <option value="dapur">Dapur rumah</option>
           <option value="kafe">Kafe</option>
+          <option value="pasar">Pasar tradisional</option>
+          <option value="sawah">Sawah / kebun</option>
+          <option value="pantai">Pantai</option>
           <option value="kamar">Kamar tidur malam hari</option>
           <option value="ruangtamu">Ruang tamu</option>
           <option value="jalan">Jalan kampung malam hari</option>
@@ -126,6 +180,10 @@
           <option value="menunggu">Duduk menunggu suami pulang</option>
           <option value="berhadapan">Berhadapan dengan wanita lain</option>
           <option value="pergi">Pergi meninggalkan rumah</option>
+          <option value="menari">Menari gembira</option>
+          <option value="berjalan">Berjalan mendekati kamera</option>
+          <option value="memeluk">Memeluk suami</option>
+          <option value="bertengkar">Bertengkar dengan suami</option>
         </select></div>
       <div><label for="suasana">Suasana</label>
         <select id="suasana">
@@ -165,6 +223,14 @@
           <option value="memutar">Memutar mengelilingi karakter</option>
           <option value="goyang">Goyang halus seperti direkam HP</option>
         </select></div>
+      <div><label for="waktu">Waktu dan cahaya</label><select id="waktu">
+        <option value="pagi">Pagi, cahaya matahari lembut</option>
+        <option value="siang">Siang, terang alami</option>
+        <option value="sore">Sore, cahaya keemasan</option>
+        <option value="malam">Malam, lampu ruangan hangat</option>
+        <option value="hujan">Hujan di luar, suasana sendu</option>
+      </select></div>
+      <div><label for="properti">Properti penting (boleh kosong)</label><input id="properti" type="text" placeholder="Contoh: ponsel, foto nikah, sapu"></div>
       <div class="full"><label for="kualitas">Kualitas kamera</label>
         <select id="kualitas">
           <option value="iphone">iPhone mewah, jernih dan sinematik</option>
@@ -233,7 +299,10 @@ const tempat = {
   kafe:{en:'inside a cozy cafe',id:'di dalam kafe yang hangat'},
   kamar:{en:'in a warm bedroom at night',id:'di kamar tidur yang hangat pada malam hari'},
   ruangtamu:{en:'in a simple Indonesian living room',id:'di ruang tamu rumah sederhana Indonesia'},
-  jalan:{en:'on a quiet village street at night',id:'di jalan kampung yang sepi pada malam hari'}
+  jalan:{en:'on a quiet village street at night',id:'di jalan kampung yang sepi pada malam hari'},
+  pasar:{en:'at a lively traditional Indonesian market',id:'di pasar tradisional Indonesia yang ramai'},
+  sawah:{en:'in a green rice field and garden area',id:'di area sawah dan kebun yang hijau'},
+  pantai:{en:'on a beautiful beach with gentle waves',id:'di pantai indah dengan ombak yang lembut'}
 };
 const kegiatan = {
   dangdut:{en:'sweeping the floor with a broom while happily swaying her body to the rhythm of the music, smiling and occasionally looking at the camera',id:'menyapu lantai sambil bergoyang gembira mengikuti irama musik, tersenyum dan sesekali melihat ke kamera',caption:'Menyapu saja bisa segembira ini kalau musiknya dangdut'},
@@ -243,7 +312,11 @@ const kegiatan = {
   foto:{en:'holding a framed wedding photo with both hands, crying while looking at the photo, tears rolling down her cheeks',id:'memegang bingkai foto pernikahan dengan dua tangan, menangis sambil menatap foto itu, air mata mengalir di pipinya',caption:'Foto pernikahan yang dulu indah, sekarang cuma bikin air mata jatuh'},
   menunggu:{en:'sitting alone and waiting, looking at the door with a sad and disappointed expression',id:'duduk sendirian menunggu, menatap pintu dengan ekspresi sedih dan kecewa',caption:'Sudah malam, yang ditunggu belum juga pulang'},
   berhadapan:{en:'standing face to face with another woman, both looking tense, while her husband stands between them looking panicked',id:'berdiri berhadapan dengan wanita lain, keduanya terlihat tegang, sementara suaminya berdiri di antara mereka dengan wajah panik',caption:'Akhirnya istri berhadapan langsung dengan wanita itu'},
-  pergi:{en:'walking away from the house while crying, carrying a small bag, looking back once with a broken heart',id:'pergi meninggalkan rumah sambil menangis, membawa tas kecil, sempat menoleh sekali dengan hati hancur',caption:'Kali ini istri memilih pergi'}
+  pergi:{en:'walking away from the house while crying, carrying a small bag, looking back once with a broken heart',id:'pergi meninggalkan rumah sambil menangis, membawa tas kecil, sempat menoleh sekali dengan hati hancur',caption:'Kali ini istri memilih pergi'},
+  menari:{en:'dancing happily with lively natural body movement, smiling at the camera',id:'menari gembira dengan gerakan badan alami yang hidup, tersenyum ke kamera',caption:'Jogetnya bikin yang nonton ikut senyum'},
+  berjalan:{en:'walking slowly toward the camera with natural steps and a confident expression',id:'berjalan perlahan mendekati kamera dengan langkah alami dan ekspresi percaya diri',caption:'Jalannya saja sudah bikin deg-degan'},
+  memeluk:{en:'hugging her husband warmly, both smiling with genuine affection',id:'memeluk suaminya dengan hangat, keduanya tersenyum penuh kasih sayang',caption:'Pelukan sederhana yang bikin rumah terasa lengkap'},
+  bertengkar:{en:'arguing with her husband, both showing tense expressions and natural hand gestures',id:'bertengkar dengan suaminya, keduanya menunjukkan ekspresi tegang dan gerakan tangan alami',caption:'Pertengkaran ini awal dari semuanya'}
 };
 const suasana = {
   lucu:{en:'lively, funny and cheerful',id:'hidup, lucu, dan ceria',thumb:'ISTRI DASTER MERAH BIKIN NGAKAK'},
@@ -257,6 +330,62 @@ const musik = {
   romantis:{en:'soft romantic piano music in the background',id:'musik piano romantis lembut di latar'},
   sedih:{en:'sad piano music in the background',id:'musik piano sedih di latar'},
   tanpa:{en:'no background music, only natural room sounds',id:'tanpa musik latar, hanya suara ruangan alami'}
+};
+const gaya = {
+  realistis:{en:'Realistic live-action',id:'Video live-action realistis'},
+  kartun3d:{en:'Realistic 3D cartoon',id:'Video kartun 3D realistis'},
+  anime:{en:'Beautiful anime-style',id:'Video bergaya anime indah'},
+  stick:{en:'Grey stick-cartoon',id:'Video kartun stick abu-abu'}
+};
+const rasio = {
+  '916':{en:'vertical 9:16',id:'vertikal 9:16'},
+  '169':{en:'horizontal 16:9',id:'horizontal 16:9'},
+  '11':{en:'square 1:1',id:'persegi 1:1'}
+};
+const ekspresi = {
+  ceria:{en:'a cheerful smiling expression',id:'ekspresi ceria dan tersenyum'},
+  malu:{en:'a shy smiling expression',id:'ekspresi malu-malu sambil tersenyum'},
+  sedih:{en:'a sad expression holding back tears',id:'ekspresi sedih menahan tangis'},
+  menangis:{en:'a crying expression with tears rolling down her cheeks',id:'ekspresi menangis dengan air mata mengalir di pipi'},
+  marah:{en:'an angry expression',id:'ekspresi marah'},
+  kaget:{en:'a surprised expression',id:'ekspresi kaget'},
+  romantis:{en:'a romantic and affectionate expression',id:'ekspresi romantis dan manja'}
+};
+const badanPria = {
+  biasa:{en:'an average build',id:'badan biasa'},
+  kurus:{en:'a slim build',id:'badan kurus'},
+  berisi:{en:'a fuller build',id:'badan berisi'},
+  berotot:{en:'a muscular build',id:'badan berotot'}
+};
+const rambutPria = {
+  pendek:{en:'short black hair',id:'rambut hitam pendek'},
+  cepak:{en:'neat buzz-cut black hair',id:'rambut hitam cepak rapi'},
+  panjang:{en:'long black hair',id:'rambut hitam panjang'},
+  botak:{en:'a bald head',id:'kepala botak'}
+};
+const wajahPria = {
+  kumis:{en:'a thin moustache',id:'kumis tipis'},
+  bersih:{en:'a clean-shaven face',id:'wajah bersih tanpa kumis'},
+  jenggot:{en:'a thin beard',id:'jenggot tipis'},
+  kumisjenggot:{en:'a moustache and beard',id:'kumis dan jenggot'}
+};
+const pakaianPria = {
+  kaos:{en:'a t-shirt',id:'kaos'},
+  kemeja:{en:'a shirt',id:'kemeja'},
+  batik:{en:'a batik shirt',id:'kemeja batik'},
+  jaket:{en:'a jacket',id:'jaket'}
+};
+const waktu = {
+  pagi:{en:'soft morning sunlight',id:'cahaya matahari pagi yang lembut'},
+  siang:{en:'bright natural daylight',id:'cahaya siang alami yang terang'},
+  sore:{en:'warm golden-hour light',id:'cahaya sore keemasan yang hangat'},
+  malam:{en:'warm indoor night lighting',id:'pencahayaan lampu ruangan malam yang hangat'},
+  hujan:{en:'soft rainy-day light with rain visible outside',id:'cahaya hari hujan yang lembut dengan hujan terlihat di luar'}
+};
+const subtitle = {
+  tanpa:{en:'No subtitles',id:'Tanpa subtitle'},
+  kata:{en:'One-word subtitles following the voice at the center bottom',id:'Subtitle satu kata mengikuti suara di tengah bawah'},
+  pendek:{en:'Short subtitles of two to four words following the voice',id:'Subtitle pendek dua sampai empat kata mengikuti suara'}
 };
 const sudut = {
   depan:{en:'Front view, full-body shot facing the camera',id:'Sudut pandang dari depan, seluruh badan menghadap kamera'},
@@ -291,27 +420,27 @@ function preset(name){
   if(name==='dangdut'){
     setVal('umur',27);setVal('badan','super');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','superpendek');setVal('warna','merah');setVal('tempat','teras');
-    setVal('kegiatan','dangdut');setVal('suasana','lucu');setVal('musik','dangdut');setVal('sudut','depan');setVal('kamera','mendekat');
+    setVal('kegiatan','dangdut');setVal('suasana','lucu');setVal('musik','dangdut');setVal('sudut','depan');setVal('kamera','mendekat');setVal('ekspresi','ceria');$('adaPria').checked=false;
     $('dialogWanita').value='';$('dialogPria').value='';
   }
   if(name==='khianat'){
     setVal('umur',27);setVal('badan','berisi');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','gaun');setVal('warna','merah');setVal('tempat','kafe');
-    setVal('kegiatan','berhadapan');setVal('suasana','khianat');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');
+    setVal('kegiatan','berhadapan');setVal('suasana','khianat');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');setVal('ekspresi','marah');$('adaPria').checked=true;
     $('dialogWanita').value='Jadi ini wanita yang selama ini kamu sembunyikan?';
     $('dialogPria').value='Sayang, dengarkan aku dulu.';
   }
   if(name==='dapur'){
     setVal('umur',27);setVal('badan','super');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','superpendek');setVal('warna','pink');setVal('tempat','dapur');
-    setVal('kegiatan','piring');setVal('suasana','romantis');setVal('musik','romantis');setVal('sudut','belakang');setVal('kamera','mengikuti');
+    setVal('kegiatan','piring');setVal('suasana','romantis');setVal('musik','romantis');setVal('sudut','belakang');setVal('kamera','mengikuti');setVal('ekspresi','kaget');$('adaPria').checked=true;
     $('dialogWanita').value='Eh mas, kaget aku.';
     $('dialogPria').value='Kangen sayang.';
   }
   if(name==='sedih'){
     setVal('umur',27);setVal('badan','berisi');setVal('kulit','putih');setVal('rambut','panjang');
     setVal('pakaian','gaun');setVal('warna','merah');setVal('tempat','ruangtamu');
-    setVal('kegiatan','foto');setVal('suasana','sedih');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');
+    setVal('kegiatan','foto');setVal('suasana','sedih');setVal('musik','sedih');setVal('sudut','wajah');setVal('kamera','mendekat');setVal('ekspresi','menangis');$('adaPria').checked=false;
     $('dialogWanita').value='Dulu kamu janji tidak akan menyakitiku.';
     $('dialogPria').value='';
   }
@@ -324,6 +453,14 @@ function buat(){
   const p=pakaian[$('pakaian').value], w=warna[$('warna').value], t=tempat[$('tempat').value];
   const act=kegiatan[$('kegiatan').value], mood=suasana[$('suasana').value], mus=musik[$('musik').value], angle=sudut[$('sudut').value], cam=kamera[$('kamera').value], quality=kualitas[$('kualitas').value];
   const dw=$('dialogWanita').value.trim(), dp=$('dialogPria').value.trim();
+  const style=gaya[$('gaya').value], ratio=rasio[$('rasio').value], durasi=$('durasi').value;
+  const expr=ekspresi[$('ekspresi').value], light=waktu[$('waktu').value], sub=subtitle[$('subtitle').value];
+  const prop=$('properti').value.trim();
+  const umurPria=Math.min(70,Math.max(18,parseInt($('umurPria').value||'30',10)));
+  const manEn=$('adaPria').checked ? ` Her husband is a ${umurPria}-year-old Indonesian man with ${badanPria[$('badanPria').value].en}, ${rambutPria[$('rambutPria').value].en}, and ${wajahPria[$('wajahPria').value].en}, wearing ${pakaianPria[$('pakaianPria').value].en} in ${warna[$('warnaPria').value].en}.` : '';
+  const manId=$('adaPria').checked ? ` Suaminya pria Indonesia umur ${umurPria} tahun, ${badanPria[$('badanPria').value].id}, ${rambutPria[$('rambutPria').value].id}, dan ${wajahPria[$('wajahPria').value].id}, memakai ${pakaianPria[$('pakaianPria').value].id} warna ${warna[$('warnaPria').value].id}.` : '';
+  const propEn=prop ? ` Important prop: ${prop}.` : '';
+  const propId=prop ? ` Properti penting: ${prop}.` : '';
 
   let dialogEn='', dialogId='';
   if(dw && dp){
@@ -341,10 +478,10 @@ function buat(){
   }
 
   $('promptOut').value =
-`Realistic live-action vertical 9:16 video, 10 seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, and ${r.en}. She is wearing ${p.en} in ${w.en}. She is ${t.en}, ${act.en}. ${angle.en}, ${cam.en}, ${quality.en}, natural light, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} No subtitles, no text, no watermark.`;
+`${style.en} ${ratio.en} video, ${durasi} seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, ${r.en}, and ${expr.en}. She is wearing ${p.en} in ${w.en}.${manEn} She is ${t.en}, ${act.en}.${propEn} ${angle.en}, ${cam.en}, ${quality.en}, ${light.en}, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} ${sub.en}, no text, no watermark.`;
 
   $('artiOut').value =
-`Video live-action realistis vertikal 9:16, durasi 10 detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, dan ${r.id}. Ia memakai ${p.id} warna ${w.id}. Ia berada ${t.id}, ${act.id}. ${angle.id}, ${cam.id}, ${quality.id}, cahaya alami, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} Tanpa subtitle, tanpa teks, tanpa watermark.`;
+`${style.id} ${ratio.id}, durasi ${durasi} detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, ${r.id}, dan ${expr.id}. Ia memakai ${p.id} warna ${w.id}.${manId} Ia berada ${t.id}, ${act.id}.${propId} ${angle.id}, ${cam.id}, ${quality.id}, ${light.id}, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} ${sub.id}, tanpa teks, tanpa watermark.`;
 
   const question = $('suasana').value==='lucu'
     ? 'Menurut kalian goyangannya sudah pas belum?'
