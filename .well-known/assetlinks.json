@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.pranatahaerilmax.promptdrama",
+        "sha256_cert_fingerprints": ["7E:04:A0:4C:EB:F5:EB:F5:ED:55:54:6A:E2:45:B2:71:D2:08:14:36:78:96:3E:3E:7B:CD:0A:59:7C:B8:F5:52"]
+      }
+    }]
