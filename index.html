@@ -247,6 +247,50 @@
     <p class="note">Satu prompt untuk satu adegan sekitar 10 detik. Jangan gabungkan banyak adegan dalam satu prompt supaya hasilnya tidak kacau.</p>
   </section>
 
+  <section class="card">
+    <h2>📖 Cerita dan suara</h2>
+    <div class="grid">
+      <div class="full"><label for="ceritaBebas">Adegan khusus / cerita bebas (boleh kosong)</label>
+        <textarea id="ceritaBebas" placeholder="Contoh: Istri menemukan ponsel suami bergetar di meja, lalu melihat nama wanita lain."></textarea></div>
+      <div><label for="karakterTambahan">Karakter tambahan</label><select id="karakterTambahan">
+        <option value="tidak">Tidak ada</option>
+        <option value="pelakor">Wanita lain</option>
+        <option value="anaklaki">Anak laki-laki</option>
+        <option value="anakperempuan">Anak perempuan</option>
+        <option value="mertua">Ibu mertua</option>
+        <option value="temanpria">Teman pria</option>
+      </select></div>
+      <div><label for="narator">Suara narator</label><select id="narator">
+        <option value="tanpa">Tanpa narator</option>
+        <option value="pria">Narator pria dewasa</option>
+        <option value="wanita">Narator wanita dewasa</option>
+        <option value="anak">Narator anak</option>
+      </select></div>
+      <div><label for="bahasa">Bahasa dialog</label><select id="bahasa">
+        <option value="indonesia">Bahasa Indonesia</option>
+        <option value="melayu">Bahasa Melayu</option>
+        <option value="inggris">Bahasa Inggris</option>
+      </select></div>
+      <div><label for="akhir">Akhir adegan</label><select id="akhir">
+        <option value="kamera">Melihat kamera</option>
+        <option value="senyum">Tersenyum bahagia</option>
+        <option value="menangis">Menangis</option>
+        <option value="pergi">Pergi meninggalkan tempat</option>
+        <option value="pelukan">Berpelukan</option>
+        <option value="gantung">Menggantung, lanjut episode berikutnya</option>
+      </select></div>
+      <div class="full"><label for="hook">Teks hook 0–3 detik (boleh kosong)</label>
+        <input id="hook" type="text" placeholder="Contoh: ISTRI MENEMUKAN RAHASIA SUAMI"></div>
+      <div><label for="gayaCaption">Gaya caption</label><select id="gayaCaption">
+        <option value="pertanyaan">Pertanyaan untuk komentar</option>
+        <option value="sedih">Sedih dan menyentuh</option>
+        <option value="lucu">Lucu</option>
+        <option value="romantis">Romantis</option>
+      </select></div>
+      <div><label class="check"><input id="konsisten" type="checkbox" checked> Wajah konsisten dari foto referensi</label></div>
+    </div>
+  </section>
+
   <section class="card result" id="hasil">
     <h2>✅ Hasil siap salin</h2>
 
@@ -261,6 +305,8 @@
 
     <div class="out-head"><h3>Judul thumbnail</h3><button class="copy" type="button" onclick="salin('thumbOut',this)">Salin</button></div>
     <textarea id="thumbOut" class="small" readonly></textarea>
+    <div class="out-head"><h3>Prompt negatif / yang harus dihindari</h3><button class="copy" type="button" onclick="salin('negativeOut',this)">Salin</button></div>
+    <textarea id="negativeOut" readonly></textarea>
   </section>
 
   <footer>PromptDrama dibuat untuk membantu kreator Indonesia membuat drama pendek.<br>Simpan halaman ini dan bagikan ke teman kreator.</footer>
@@ -387,6 +433,33 @@ const subtitle = {
   kata:{en:'One-word subtitles following the voice at the center bottom',id:'Subtitle satu kata mengikuti suara di tengah bawah'},
   pendek:{en:'Short subtitles of two to four words following the voice',id:'Subtitle pendek dua sampai empat kata mengikuti suara'}
 };
+const karakterTambahan = {
+  tidak:{en:'',id:''},
+  pelakor:{en:' Another woman is also present in the scene.',id:' Wanita lain juga hadir dalam adegan.'},
+  anaklaki:{en:' A young boy is also present in the scene.',id:' Anak laki-laki juga hadir dalam adegan.'},
+  anakperempuan:{en:' A young girl is also present in the scene.',id:' Anak perempuan juga hadir dalam adegan.'},
+  mertua:{en:' The mother-in-law is also present in the scene.',id:' Ibu mertua juga hadir dalam adegan.'},
+  temanpria:{en:' A male friend is also present in the scene.',id:' Teman pria juga hadir dalam adegan.'}
+};
+const narator = {
+  tanpa:{en:'No narrator voice.',id:'Tanpa suara narator.'},
+  pria:{en:'Adult male narrator voice with normal intonation.',id:'Suara narator pria dewasa dengan intonasi normal.'},
+  wanita:{en:'Adult female narrator voice with normal intonation.',id:'Suara narator wanita dewasa dengan intonasi normal.'},
+  anak:{en:'Child narrator voice with natural intonation.',id:'Suara narator anak dengan intonasi alami.'}
+};
+const bahasa = {
+  indonesia:{en:'Indonesian',id:'bahasa Indonesia'},
+  melayu:{en:'Malay',id:'bahasa Melayu'},
+  inggris:{en:'English',id:'bahasa Inggris'}
+};
+const akhir = {
+  kamera:{en:'At the end, she looks directly at the camera.',id:'Di akhir adegan, ia melihat langsung ke kamera.'},
+  senyum:{en:'At the end, she smiles happily.',id:'Di akhir adegan, ia tersenyum bahagia.'},
+  menangis:{en:'At the end, she cries with a broken heart.',id:'Di akhir adegan, ia menangis dengan hati hancur.'},
+  pergi:{en:'At the end, she walks away and leaves the place.',id:'Di akhir adegan, ia berjalan pergi meninggalkan tempat itu.'},
+  pelukan:{en:'At the end, they hug warmly.',id:'Di akhir adegan, mereka berpelukan hangat.'},
+  gantung:{en:'The scene ends on a cliffhanger for the next episode.',id:'Adegan berakhir menggantung untuk episode berikutnya.'}
+};
 const sudut = {
   depan:{en:'Front view, full-body shot facing the camera',id:'Sudut pandang dari depan, seluruh badan menghadap kamera'},
   belakang:{en:'Back view, full-body shot seen from behind',id:'Sudut pandang dari belakang, seluruh badan terlihat dari belakang'},
@@ -460,34 +533,49 @@ function buat(){
   const manEn=$('adaPria').checked ? ` Her husband is a ${umurPria}-year-old Indonesian man with ${badanPria[$('badanPria').value].en}, ${rambutPria[$('rambutPria').value].en}, and ${wajahPria[$('wajahPria').value].en}, wearing ${pakaianPria[$('pakaianPria').value].en} in ${warna[$('warnaPria').value].en}.` : '';
   const manId=$('adaPria').checked ? ` Suaminya pria Indonesia umur ${umurPria} tahun, ${badanPria[$('badanPria').value].id}, ${rambutPria[$('rambutPria').value].id}, dan ${wajahPria[$('wajahPria').value].id}, memakai ${pakaianPria[$('pakaianPria').value].id} warna ${warna[$('warnaPria').value].id}.` : '';
   const propEn=prop ? ` Important prop: ${prop}.` : '';
+  const cerita=$('ceritaBebas').value.trim(), hook=$('hook').value.trim();
+  const extraChar=karakterTambahan[$('karakterTambahan').value];
+  const narrator=narator[$('narator').value], lang=bahasa[$('bahasa').value], ending=akhir[$('akhir').value];
+  const ceritaEn=cerita ? ` Scene detail: ${cerita}` : '';
+  const ceritaId=cerita ? ` Detail adegan: ${cerita}` : '';
+  const hookEn=hook ? ` Big hook text in the first 0-3 seconds: "${hook}".` : '';
+  const hookId=hook ? ` Teks hook besar pada 0–3 detik pertama: "${hook}".` : '';
+  const konsistenEn=$('konsisten').checked ? ' Keep the same face and identity as the reference photo in every scene.' : '';
+  const konsistenId=$('konsisten').checked ? ' Pertahankan wajah dan identitas yang sama seperti foto referensi di setiap adegan.' : '';
   const propId=prop ? ` Properti penting: ${prop}.` : '';
 
   let dialogEn='', dialogId='';
   if(dw && dp){
-    dialogEn = ` Dialogue in Indonesian: the woman says, "${dw}" The man replies, "${dp}" Only the speaking character's mouth moves.`;
-    dialogId = ` Dialog bahasa Indonesia: wanita berkata, "${dw}" Pria menjawab, "${dp}" Hanya mulut karakter yang berbicara yang bergerak.`;
+    dialogEn = ` Dialogue in ${lang.en}: the woman says, "${dw}" The man replies, "${dp}" Only the speaking character's mouth moves.`;
+    dialogId = ` Dialog ${lang.id}: wanita berkata, "${dw}" Pria menjawab, "${dp}" Hanya mulut karakter yang berbicara yang bergerak.`;
   } else if(dw){
-    dialogEn = ` Dialogue in Indonesian: the woman says, "${dw}" Only her mouth moves while speaking.`;
-    dialogId = ` Dialog bahasa Indonesia: wanita berkata, "${dw}" Hanya mulutnya yang bergerak saat berbicara.`;
+    dialogEn = ` Dialogue in ${lang.en}: the woman says, "${dw}" Only her mouth moves while speaking.`;
+    dialogId = ` Dialog ${lang.id}: wanita berkata, "${dw}" Hanya mulutnya yang bergerak saat berbicara.`;
   } else if(dp){
-    dialogEn = ` Dialogue in Indonesian: the man says, "${dp}" Only his mouth moves while speaking.`;
-    dialogId = ` Dialog bahasa Indonesia: pria berkata, "${dp}" Hanya mulutnya yang bergerak saat berbicara.`;
+    dialogEn = ` Dialogue in ${lang.en}: the man says, "${dp}" Only his mouth moves while speaking.`;
+    dialogId = ` Dialog ${lang.id}: pria berkata, "${dp}" Hanya mulutnya yang bergerak saat berbicara.`;
   } else {
     dialogEn = ' No dialogue.';
     dialogId = ' Tanpa dialog.';
   }
 
   $('promptOut').value =
-`${style.en} ${ratio.en} video, ${durasi} seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, ${r.en}, and ${expr.en}. She is wearing ${p.en} in ${w.en}.${manEn} She is ${t.en}, ${act.en}.${propEn} ${angle.en}, ${cam.en}, ${quality.en}, ${light.en}, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} ${sub.en}, no text, no watermark.`;
+`${style.en} ${ratio.en} video, ${durasi} seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, ${r.en}, and ${expr.en}. She is wearing ${p.en} in ${w.en}.${manEn} She is ${t.en}, ${act.en}.${propEn} ${angle.en}, ${cam.en}, ${quality.en}, ${light.en}, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} ${narrator.en}${extraChar.en}${ceritaEn}${hookEn} ${ending.en}${konsistenEn} ${sub.en}, no watermark.`;
 
   $('artiOut').value =
-`${style.id} ${ratio.id}, durasi ${durasi} detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, ${r.id}, dan ${expr.id}. Ia memakai ${p.id} warna ${w.id}.${manId} Ia berada ${t.id}, ${act.id}.${propId} ${angle.id}, ${cam.id}, ${quality.id}, ${light.id}, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} ${sub.id}, tanpa teks, tanpa watermark.`;
+`${style.id} ${ratio.id}, durasi ${durasi} detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, ${r.id}, dan ${expr.id}. Ia memakai ${p.id} warna ${w.id}.${manId} Ia berada ${t.id}, ${act.id}.${propId} ${angle.id}, ${cam.id}, ${quality.id}, ${light.id}, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} ${narrator.id}${extraChar.id}${ceritaId}${hookId} ${ending.id}${konsistenId} ${sub.id}, tanpa watermark.`;
 
-  const question = $('suasana').value==='lucu'
-    ? 'Menurut kalian goyangannya sudah pas belum?'
-    : 'Menurut kalian, istri harus bertahan atau pergi?';
+  const captionStyle=$('gayaCaption').value;
+  const question = captionStyle==='lucu'
+    ? 'Menurut kalian ini lucu atau bikin deg-degan? 😂'
+    : captionStyle==='romantis'
+      ? 'Semoga rumah tangga kita selalu hangat dan saling menjaga. ❤️'
+      : captionStyle==='sedih'
+        ? 'Kadang yang paling setia justru yang paling terluka. 😢'
+        : 'Menurut kalian, istri harus bertahan atau pergi?';
   $('captionOut').value =
-`${act.caption}... ${question} 😢\n\n#DramaRumahTangga #SuamiIstri #CeritaRumahTangga #ReelsIndonesia`;
+`${act.caption}... ${question}\n\n#DramaRumahTangga #SuamiIstri #CeritaRumahTangga #ReelsIndonesia`;
+  $('negativeOut').value = 'blurry, low quality, distorted face, extra fingers, extra hands, deformed body, changing face, inconsistent character, stiff movement, frozen body, wrong mouth movement, duplicate person, ugly, noisy background, watermark, logo, unreadable text';
 
   $('thumbOut').value = mood.thumb;
   $('hasil').classList.add('show');
