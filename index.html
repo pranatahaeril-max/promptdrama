@@ -165,6 +165,13 @@
           <option value="memutar">Memutar mengelilingi karakter</option>
           <option value="goyang">Goyang halus seperti direkam HP</option>
         </select></div>
+      <div class="full"><label for="kualitas">Kualitas kamera</label>
+        <select id="kualitas">
+          <option value="iphone">iPhone mewah, jernih dan sinematik</option>
+          <option value="bioskop">Kamera film bioskop mewah</option>
+          <option value="dslr">Kamera DSLR profesional</option>
+          <option value="hp">Kamera HP biasa, natural</option>
+        </select></div>
       <div class="full"><label for="dialogWanita">Dialog wanita (boleh kosong)</label>
         <input id="dialogWanita" type="text" placeholder="Contoh: Mas, kamu dari mana saja?"></div>
       <div class="full"><label for="dialogPria">Dialog pria (boleh kosong)</label>
@@ -263,6 +270,12 @@ const sudut = {
   bahu:{en:'Over-the-shoulder shot from behind the man, looking toward the woman',id:'Sudut pandang dari balik bahu pria, melihat ke arah wanita'},
   pov:{en:'First-person POV shot through the husband’s eyes, looking at the woman',id:'Sudut pandang POV dari mata suami, melihat ke arah wanita'}
 };
+const kualitas = {
+  iphone:{en:'shot on a premium iPhone, ultra-clear luxury smartphone quality, rich colors, sharp details, cinematic depth, smooth stabilization',id:'direkam dengan iPhone mewah, kualitas sangat jernih, warna kaya, detail tajam, kedalaman sinematik, dan stabilisasi halus'},
+  bioskop:{en:'shot on a luxury cinema camera, premium film quality, rich cinematic colors, sharp details, beautiful depth of field',id:'direkam dengan kamera film bioskop mewah, kualitas premium, warna sinematik kaya, detail tajam, dan kedalaman gambar indah'},
+  dslr:{en:'shot on a professional DSLR camera, sharp details, natural colors, beautiful background blur',id:'direkam dengan kamera DSLR profesional, detail tajam, warna alami, dan latar belakang blur yang indah'},
+  hp:{en:'shot on an ordinary smartphone, natural everyday phone-camera quality',id:'direkam dengan kamera HP biasa, kualitas alami seperti rekaman sehari-hari'}
+};
 const kamera = {
   mendekat:{en:'camera slowly moves closer',id:'kamera perlahan mendekat'},
   diam:{en:'camera stays completely still',id:'kamera diam, tidak bergerak'},
@@ -309,7 +322,7 @@ function buat(){
   const umur = Math.min(60, Math.max(18, parseInt($('umur').value || '27', 10)));
   const b=badan[$('badan').value], k=kulit[$('kulit').value], r=rambut[$('rambut').value];
   const p=pakaian[$('pakaian').value], w=warna[$('warna').value], t=tempat[$('tempat').value];
-  const act=kegiatan[$('kegiatan').value], mood=suasana[$('suasana').value], mus=musik[$('musik').value], angle=sudut[$('sudut').value], cam=kamera[$('kamera').value];
+  const act=kegiatan[$('kegiatan').value], mood=suasana[$('suasana').value], mus=musik[$('musik').value], angle=sudut[$('sudut').value], cam=kamera[$('kamera').value], quality=kualitas[$('kualitas').value];
   const dw=$('dialogWanita').value.trim(), dp=$('dialogPria').value.trim();
 
   let dialogEn='', dialogId='';
@@ -328,10 +341,10 @@ function buat(){
   }
 
   $('promptOut').value =
-`Realistic live-action vertical 9:16 video, 10 seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, and ${r.en}. She is wearing ${p.en} in ${w.en}. She is ${t.en}, ${act.en}. ${angle.en}, ${cam.en}, natural light, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} No subtitles, no text, no watermark.`;
+`Realistic live-action vertical 9:16 video, 10 seconds. A beautiful ${umur}-year-old Indonesian woman with ${b.en}, ${k.en}, and ${r.en}. She is wearing ${p.en} in ${w.en}. She is ${t.en}, ${act.en}. ${angle.en}, ${cam.en}, ${quality.en}, natural light, realistic body movement, blinking eyes, expressive face, ${mood.en} atmosphere, ${mus.en}.${dialogEn} No subtitles, no text, no watermark.`;
 
   $('artiOut').value =
-`Video live-action realistis vertikal 9:16, durasi 10 detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, dan ${r.id}. Ia memakai ${p.id} warna ${w.id}. Ia berada ${t.id}, ${act.id}. ${angle.id}, ${cam.id}, cahaya alami, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} Tanpa subtitle, tanpa teks, tanpa watermark.`;
+`Video live-action realistis vertikal 9:16, durasi 10 detik. Wanita Indonesia cantik umur ${umur} tahun, ${b.id}, ${k.id}, dan ${r.id}. Ia memakai ${p.id} warna ${w.id}. Ia berada ${t.id}, ${act.id}. ${angle.id}, ${cam.id}, ${quality.id}, cahaya alami, gerakan badan realistis, mata berkedip, wajah ekspresif, suasana ${mood.id}, ${mus.id}.${dialogId} Tanpa subtitle, tanpa teks, tanpa watermark.`;
 
   const question = $('suasana').value==='lucu'
     ? 'Menurut kalian goyangannya sudah pas belum?'
